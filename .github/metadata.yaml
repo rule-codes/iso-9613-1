@@ -1,0 +1,12 @@
+description: "Swift implementation of ISO 9613-1: Attenuation of sound during propagation outdoors — Part 1: Calculation of the absorption of sound by the atmosphere."
+topics:
+  - standards
+  - iso
+  - iso-9613
+  - iso-9613-1
+  - acoustics
+  - atmosphere
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
