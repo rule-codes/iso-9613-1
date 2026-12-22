@@ -1,7 +1,7 @@
 public import ISO
 internal import Numeric
 
-extension ISO.`9613`.`1` {
+extension ISO.`9613-1` {
     public struct Atmosphere {
         public var temperature: Double
         public var humidity: Double
@@ -15,11 +15,11 @@ extension ISO.`9613`.`1` {
     }
 }
 
-extension ISO.`9613`.`1`.Atmosphere: Equatable {}
-extension ISO.`9613`.`1`.Atmosphere: Hashable {}
-extension ISO.`9613`.`1`.Atmosphere: Sendable {}
+extension ISO.`9613-1`.Atmosphere: Equatable {}
+extension ISO.`9613-1`.Atmosphere: Hashable {}
+extension ISO.`9613-1`.Atmosphere: Sendable {}
 
-extension ISO.`9613`.`1`.Atmosphere {
+extension ISO.`9613-1`.Atmosphere {
     public static var reference: (temperature: Double, pressure: Double) { (293.15, 101.325) }
 
     public var vapour: Double {

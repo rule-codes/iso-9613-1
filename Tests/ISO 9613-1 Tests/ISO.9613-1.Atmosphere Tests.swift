@@ -2,9 +2,9 @@ import Foundation
 import ISO_9613_1
 import Testing
 
-enum `ISO.9613.1.Atmosphere Tests` {}
+enum `ISO.9613-1.Atmosphere Tests` {}
 
-extension `ISO.9613.1.Atmosphere Tests` {
+extension `ISO.9613-1.Atmosphere Tests` {
     @Suite
     struct Attenuation {
         static func midband(_ nominal: Double) -> Double {
@@ -24,7 +24,7 @@ extension `ISO.9613.1.Atmosphere Tests` {
             (10, 50, 125, 0.486), (10, 50, 1000, 4.26), (10, 50, 8000, 155), (10, 70, 10000, 175),
         ])
         func `Table 1 of the standard, at exact midband frequencies`(celsius: Double, humidity: Double, nominal: Double, printed: Double) {
-            let air = ISO.`9613`.`1`.Atmosphere(temperature: celsius + 273.15, humidity: humidity)
+            let air = ISO.`9613-1`.Atmosphere(temperature: celsius + 273.15, humidity: humidity)
             #expect(Self.agrees(1000 * air.attenuation(at: Self.midband(nominal)), printed))
         }
 
@@ -34,7 +34,7 @@ extension `ISO.9613.1.Atmosphere Tests` {
             (15, 50, [0.1, 0.5, 1.2, 2.2, 4.2, 10.8, 36.2, 129]), (15, 80, [0.1, 0.3, 1.1, 2.4, 4.1, 8.3, 23.7, 82.8]),
         ])
         func `Table 2 of part 2, the octave bands`(celsius: Double, humidity: Double, printed: [Double]) {
-            let air = ISO.`9613`.`1`.Atmosphere(temperature: celsius + 273.15, humidity: humidity)
+            let air = ISO.`9613-1`.Atmosphere(temperature: celsius + 273.15, humidity: humidity)
             for (nominal, value) in zip([63.0, 125, 250, 500, 1000, 2000, 4000, 8000], printed) {
                 let computed = 1000 * air.attenuation(at: Self.midband(nominal))
                 #expect(abs(computed - value) <= (value >= 100 ? 0.51 : 0.0501 + 1e-9 + 0.005))
@@ -42,12 +42,12 @@ extension `ISO.9613.1.Atmosphere Tests` {
         }
 
         @Test func `At 20 degrees and 40 percent the vapour is 0.923 percent of the air`() {
-            #expect(abs(ISO.`9613`.`1`.Atmosphere(temperature: 293.15, humidity: 40).vapour - 0.923) < 0.001)
+            #expect(abs(ISO.`9613-1`.Atmosphere(temperature: 293.15, humidity: 40).vapour - 0.923) < 0.001)
         }
 
         @Test func `Thinner air absorbs differently and no sound is absorbed at no frequency`() {
-            let sea = ISO.`9613`.`1`.Atmosphere(temperature: 293.15, humidity: 50)
-            let high = ISO.`9613`.`1`.Atmosphere(temperature: 293.15, humidity: 50, pressure: 70)
+            let sea = ISO.`9613-1`.Atmosphere(temperature: 293.15, humidity: 50)
+            let high = ISO.`9613-1`.Atmosphere(temperature: 293.15, humidity: 50, pressure: 70)
             #expect(sea.attenuation(at: 0) == 0)
             #expect(sea.attenuation(at: 1000) != high.attenuation(at: 1000))
             #expect(sea.attenuation(at: 8000) > sea.attenuation(at: 1000))
