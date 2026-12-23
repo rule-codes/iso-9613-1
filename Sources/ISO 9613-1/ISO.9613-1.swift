@@ -1,5 +1,5 @@
-public import ISO
+public import ISO_9613
 
 extension ISO {
-    public enum `9613-1` {}
+    public typealias `9613-1` = `9613`.`1`
 }

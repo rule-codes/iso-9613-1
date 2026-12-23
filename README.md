@@ -27,5 +27,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### ISO_9613_1
 
-- `ISO.9613-1` (enum)
-- `ISO.9613-1.Atmosphere` (struct)
+- `ISO.9613-1` (typealias)
+- `ISO.9613.1` (enum)
+- `ISO.9613.1.Atmosphere` (struct)
